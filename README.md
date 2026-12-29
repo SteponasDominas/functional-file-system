@@ -1,32 +1,51 @@
-# Functional Programming 2025 — Lab 1
+# Functional File System
 
-## Domain: File System (FS)
-**Idėja.** Modeliuojame failų sistemos medį su katalogais ir failais. Tai natūraliai rekursyvus domenas: katalogas turi vaikų sąrašą (katalogus/failus), todėl operacijos kaip `size`, `find`  pereina visą poskyrį.
+A Haskell file system simulator developed through a series of functional programming labs at Vilnius University. It represents directories and files using algebraic data types and supports recursive operations, command parsing, persistence and a client-server interface.
 
-**Esybės**
-- `Dir` — katalogas (`name`, `children`)
-- `File` — failas (`name`, `size` baitais)
+## Features
 
-**Būsena**
-- Vienas FS medis. Paprastumo dėlei naudojami **absoliutūs keliai** (`home/user/docs`).
+- Model a directory tree with nested directories and files.
+- Create, remove, move and inspect files and directories.
+- Recursively calculate directory sizes, search file names and display directory trees.
+- Parse commands according to a formal BNF grammar.
+- Persist the final state and restore it between sessions.
+- Execute commands locally or through an HTTP client-server architecture.
+- Explore testing with QuickCheck and Tasty.
 
-**CRUD komandos**
-- `mkdir <path>` — sukuria katalogą
-- `touch <path> <size>` — sukuria failą su dydžiu
-- `rm <path>` — pašalina failą/katalogą
-- `mv <from> to <to>` — perkelia/pervadina
-- `ls [<path>]`, `show <path>` — peržiūra
+## Technology stack
 
-**Naudingos (domeno) komandos**
-- `size [<path>]` — **rekursyviai** sumuoja katalogo dydį
-- `find "<pattern>" [in <path>]` — **rekursyviai** ieško pavadinimuose
-- `tree [<path>] [depth <n>]` — **rekursyvus** atvaizdavimas iki gylio
+Haskell, Stack, GHC, WAI, Warp, STM, QuickCheck, Tasty.
 
+## Getting started
 
-**Privaloma pagal užduotį**
-- `dump examples` — atspausdina pavyzdžines ADT reikšmes (sutampa su žemiau pateiktais pavyzdžiais).
+Install Stack and a compatible GHC for the resolver specified in `stack.yaml`.
 
----
+```bash
+stack build
+stack test
+```
+
+Run the server:
+
+```bash
+stack run fp2025-four-server
+```
+
+Run the client in a separate terminal:
+
+```bash
+stack run fp2025-four-client
+```
+
+The repository also includes earlier lab executables (`fp2025-one`, `fp2025-two`, `fp2025-three`), as defined in `package.yaml`.
+
+## Domain model
+
+- `Dir`: directory with a name and children.
+- `File`: file with a name and size in bytes.
+- Paths use the simplified absolute-path convention, for example `home/user/docs`.
+
+Common commands: `mkdir`, `touch`, `rm`, `mv`, `ls`, `show`, `size`, `find`, `tree`, and `dump examples`.
 
 ## Grammar (BNF)
 ```bnf
@@ -63,18 +82,18 @@
 <digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 <any_char_except_quote> ::= <letter> | <digit> | " " | "!" | "#" | "$" | "%" | "&" | "'" | "(" | ")" | "*" | "+" | "," | "-" | "." | "/" | ":" | ";" | "<" | "=" | ">" | "?" | "@" | "[" | "\\" | "]" | "^" | "_" | "`" | "{" | "|" | "}" | "~"
 ```
-## 4+ komandų pavyzdžiai (rekursija – `size`/`find`)
+## Example commands (recursive size and find)
 - `mkdir home/user/docs`
 - `touch home/user/docs/report.txt 120`
 - `find "report" in home`
 - `size home`
 
-*Papildomi naudojami projekto testuose: `ls`, `mv`, `rm`, `show`.*
+Additional commands used in the project tests: `ls`, `mv`, `rm`, `show`.
 
 ---
 
 ## BNF ↔ ADT mapping
-| BNF                                   | ADT konstruktorius                   |
+| BNF                                   | ADT constructor                   |
 |---------------------------------------|--------------------------------------|
 | `dump examples`                       | `DumpExamples`                       |
 | `mkdir <path>`                        | `MkDir [String]`                     |
@@ -199,13 +218,3 @@ stack run fp2025-four-server
 ## Local
 <img width="1905" height="1107" alt="lab4-local" src="https://github.com/user-attachments/assets/da652d8d-66c7-4637-a15a-cc4238652204" />
 <img width="1858" height="1109" alt="lab4-local1" src="https://github.com/user-attachments/assets/49140f8c-8451-44b4-bb4f-4bc478f08cc9" />
-
-
-
-
-
-
-
-
-
-
